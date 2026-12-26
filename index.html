@@ -1,0 +1,486 @@
+
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Cookbook">
+<link rel="apple-touch-icon" href="icon.png">
+<title>My Cookbook</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: auto;
+  background: #ffffff;
+  color: #091c48;
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  max-width: 940px;
+  padding: 32px 5% calc(60px + env(safe-area-inset-bottom));
+  box-sizing: content-box;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+h1, h2, strong {
+  font-weight: 730;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  margin: 12px 0 22px;
+}
+
+h1 {
+  font-size: clamp(35px, 9vw, 48px);
+  margin: 12px 0 24px;
+}
+
+h2 {
+  font-size: 26px;
+}
+
+strong {
+  display: block;
+  font-size: clamp(18px, 5.1vw, 23px);
+  line-height: 1.17;
+  letter-spacing: -.025em;
+  margin: 0 0 6px;
+}
+
+small {
+  display: block;
+  color: #405678;
+  font-size: 15px;
+}
+
+input[type="search"] {
+  width: 100%;
+  padding: 14px 14px 14px 48px;
+  background: #e7f1ff;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+}
+
+input::placeholder {
+  color: #364e73;
+  opacity: 1;
+}
+
+.search {
+  position: relative;
+}
+
+.search svg {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+  margin: 17px 0 26px;
+  flex-wrap: wrap;
+}
+
+nav button, .primary {
+  font-size: 15px;
+  padding: 8px 15px;
+  border-radius: 23px;
+  font-weight: 550;
+}
+
+nav button {
+  flex: 1;
+  background: #e7f1ff;
+  padding: 7px 4px;
+  max-width: 130px;
+}
+
+button[aria-pressed="true"], .primary {
+  background: #0b2459;
+  color: white;
+}
+
+#list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px 34px;
+}
+
+.card {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: white;
+  padding: 0;
+  border: none;
+  border-radius: 14px;
+}
+
+.card:hover {
+  background: #f3f8ff;
+}
+
+.card:after {
+  content: '›';
+  font: 32px/1 system-ui;
+  margin-left: auto;
+  color: #496385;
+  padding-right: 4px;
+}
+
+.card small {
+  font-style: italic;
+}
+
+.art {
+  flex: none;
+  width: 36%;
+  max-width: 144px;
+  aspect-ratio: 1;
+  background: url(food.png) no-repeat;
+  background-size: 300% 200%;
+  border-radius: 16px;
+}
+
+.detail {
+  max-width: 660px;
+  margin: auto;
+}
+
+.detail h1 {
+  font-size: clamp(30px, 8vw, 40px);
+  margin-bottom: 12px;
+}
+
+label {
+  display: flex;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid #dfebf9;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: #163f82;
+  margin: 2px 0;
+}
+
+input:checked + span {
+  text-decoration: line-through;
+  color: #596882;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+aside {
+  background: #e7f1ff;
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 16px;
+  margin: 24px 0;
+}
+
+ol {
+  padding-left: 26px;
+}
+
+li {
+  margin: 18px 0;
+  padding-left: 6px;
+}
+
+li::marker {
+  color: #295597;
+  font-weight: bold;
+}
+
+.step {
+  font-size: 25px;
+  line-height: 1.42;
+  font-weight: 540;
+  letter-spacing: -.015em;
+  margin: 30px 0;
+}
+
+progress {
+  width: 100%;
+  accent-color: #163f82;
+}
+
+button:disabled {
+  opacity: .4;
+}
+
+details {
+  margin-top: 25px;
+}
+
+summary {
+  cursor: pointer;
+  padding: 12px 0;
+}
+
+@media (max-width: 760px) {
+  #list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .card {
+    gap: 16px;
+  }
+
+  body {
+    padding-top: 22px;
+  }
+}
+
+@media (max-width: 370px) {
+  nav {
+    gap: 5px;
+  }
+
+  nav button {
+    font-size: 14px;
+  }
+
+  .card {
+    gap: 10px;
+  }
+}
+</style>
+
+<main id="app"></main>
+
+<script src="recipes.js"></script>
+
+<script>
+const app = document.querySelector('main');
+const cats = ['All', 'Mains', 'Sides', 'Drinks'];
+
+let q = '';
+let cat = 'All';
+let id;
+let step = -1;
+let checks = {};
+
+try {
+  checks = JSON.parse(localStorage.cookChecks || '{}');
+} catch {}
+
+const art = i => i === 6
+  ? '<span class="art" style="background:center/cover url(rice.png)"></span>'
+  : '<span class="art" style="background-position:' +
+    i % 3 * 50 + '% ' +
+    Math.floor(i / 3) * 100 + '%"></span>';
+
+function mark(i, value) {
+  checks[id][i] = value;
+  save();
+}
+
+function resetMarks() {
+  checks[id] = [];
+  save();
+
+  document.querySelectorAll('input')
+    .forEach(x => x.checked = false);
+}
+
+function home() {
+  app.className = '';
+
+  app.innerHTML = `
+    <h1>My Cookbook</h1>
+
+    <div class="search">
+      <svg width="23" height="23" fill="none"
+           stroke="currentColor" stroke-width="2">
+        <circle cx="9" cy="9" r="7"/>
+        <path d="M14 14L21 21"/>
+      </svg>
+
+      <input type="search"
+             placeholder="Search recipes or ingredients"
+             aria-label="Search recipes or ingredients"
+             oninput="q=this.value;list()">
+    </div>
+
+    <nav></nav>
+    <div id="list"></div>
+  `;
+
+  document.querySelector('input').value = q;
+  list();
+}
+
+function list() {
+  document.querySelector('nav').innerHTML =
+    cats.map((c, i) => `
+      <button aria-pressed="${cat === c}"
+              onclick="cat=cats[${i}];list()">
+        ${c}
+      </button>
+    `).join('');
+
+  document.querySelector('#list').innerHTML =
+    recipes.map(([n, c, t, a], i) =>
+      (cat === 'All' || cat === c) &&
+      (n + ' ' + a).toLowerCase()
+        .includes(q.trim().toLowerCase())
+      ? `
+        <button class="card"
+                onclick="location.hash='recipe-${i}'">
+
+          ${art(i)}
+
+          <span>
+            <strong>${n}</strong>
+            <small>${[
+              '35 min',
+              'Overnight',
+              '40 min',
+              '8+ hr',
+              '1 hr 40 min–2 hr 10 min simmer',
+              '25 min',
+              '36–38 min'
+            ][i]}</small>
+          </span>
+        </button>
+      `
+      : ''
+    ).join('') ||
+    '<p>No matches. Try another ingredient or category.</p>';
+}
+
+function save() {
+  try {
+    localStorage.cookChecks = JSON.stringify(checks);
+  } catch {}
+}
+
+function show(s = -1) {
+  step = s;
+
+  let [n, c, t, a, d, note] = recipes[id];
+  let steps = d.split('|');
+  let marks = checks[id] ??= [];
+
+  let items = a.split('|').map((v, i) => `
+    <label>
+      <input type="checkbox"
+             ${marks[i] ? 'checked' : ''}
+             onchange="mark(${i},this.checked)">
+      <span>${v}</span>
+    </label>
+  `).join('');
+
+  app.className = 'detail';
+
+  app.innerHTML = `
+    <div class="line">
+      <button onclick="location.hash=''">
+        ‹ All recipes
+      </button>
+
+      <button class="primary"
+              onclick="show(${s < 0 ? 0 : -1})">
+        ${s < 0 ? 'Start cooking' : 'Full recipe'}
+      </button>
+    </div>
+
+    <h1>${n}</h1>
+    <small>${t}</small>
+  ` + (s < 0 ? `
+
+    <div class="line">
+      <h2>Ingredients</h2>
+      <button onclick="resetMarks()">Reset checks</button>
+    </div>
+
+    ${items}
+
+    <aside>${note}</aside>
+
+    <h2>Directions</h2>
+
+    <ol>
+      ${steps.map(x => '<li>' + x + '</li>').join('')}
+    </ol>
+
+    <button class="primary" onclick="show(0)">
+      Start cooking
+    </button>
+
+  ` : `
+
+    <p>Step ${s + 1} of ${steps.length}</p>
+
+    <progress max="${steps.length}"
+              value="${s + 1}"></progress>
+
+    <p class="step" aria-live="polite">
+      ${steps[s]}
+    </p>
+
+    <div class="line">
+
+      <button ${s ? '' : 'disabled'}
+              onclick="show(step-1)">
+        ‹ Previous
+      </button>
+
+      <button class="primary"
+              onclick="show(${s + 1 === steps.length ? -1 : s + 1})">
+        ${s + 1 === steps.length ? 'Finish' : 'Next step ›'}
+      </button>
+
+    </div>
+
+    <details>
+      <summary>Ingredients & notes</summary>
+      ${items}
+      <aside>${note}</aside>
+    </details>
+
+  `);
+
+  scrollTo(0, 0);
+}
+
+function route() {
+  id = location.hash.split('recipe-')[1];
+  recipes[id] ? show() : home();
+}
+
+onhashchange = route;
+route();
+</script>
+
+</html>
