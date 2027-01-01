@@ -84,15 +84,16 @@ const recipes = [
     'Keep the lid on for the full 30 minutes, from the start of covered cooking through both rests.'
   ],
 
-  [
-    'Enchiladas Verdes',
-    'Mains',
-    '45 min chicken · 8–10 min sauce · 15 min bake · Makes about 18 enchiladas',
+[
+  'Enchiladas Verdes',
+  'Mains',
+  '45 min chicken · 8–10 min sauce · 15 min bake · Makes about 18 enchiladas',
 
-    '3 chicken breasts|4 tbsp chicken bouillon, divided|2 bay leaves|8 tomatillos|1 jalapeño pepper|1 serrano pepper|1 cup reserved chicken stock|1 handful cilantro|2 cloves garlic|1 cup sour cream|¼ white onion|8–12 oz shredded mozzarella cheese, divided|18 corn tortillas (approximately)|Oil, for frying|Water, for boiling|Salt to taste',
+  '3 chicken breasts|4 tbsp chicken bouillon powder, divided|2 bay leaves|8 tomatillos|1 jalapeño pepper|1 serrano pepper|1 cup reserved chicken stock|1 handful cilantro|2 cloves garlic|1 cup sour cream|¼ white onion|8–12 oz shredded mozzarella cheese, divided|18 corn tortillas (approximately)|Oil, for frying|Water, for boiling|Salt to taste',
 
-    'Boil the 3 chicken breasts in water with 2 tbsp chicken bouillon and 2 bay leaves for 45 minutes, until fully cooked.|In a separate pot, boil the 8 tomatillos, jalapeño and serrano pepper for 8–10 minutes, until the tomatillos soften and change color.|Reserve 1 cup of stock from the cooked chicken. Add it to a blender with the boiled tomatillos, jalapeño, serrano, cilantro, garlic, remaining 2 tbsp chicken bouillon, sour cream and white onion. Blend until smooth.|Shred the chicken. Mix it with some mozzarella cheese and enough green sauce to moisten the filling, then season with salt to taste.|Briefly fry the corn tortillas in oil for about 10 seconds so they soften.|Pour some green sauce into the bottom of a baking dish. Fill each tortilla with the chicken mixture, roll it and arrange it in the dish. Cover with more green sauce and top with mozzarella cheese.|Bake at 275°F for about 15 minutes.',
+  'Boil the 3 chicken breasts in water with 2 tbsp chicken bouillon powder and 2 bay leaves for 45 minutes, until fully cooked.|While the chicken cooks, remove the husks from the tomatillos and rinse them thoroughly. Wash the jalapeño and serrano peppers and cut off the tops with the stems. Rinse the cilantro thoroughly and set aside.|In a separate pot, boil the 8 tomatillos, jalapeño and serrano pepper for 8–10 minutes, until the tomatillos soften and change color.|Reserve 1 cup of stock from the cooked chicken. Add it to a blender with the boiled tomatillos, jalapeño, serrano, cilantro, garlic, remaining 2 tbsp chicken bouillon powder, sour cream and white onion. Blend until smooth.|Shred the chicken. Mix it with some mozzarella cheese and enough green sauce to moisten the filling, then season with salt to taste.|Briefly fry the corn tortillas in oil for about 10 seconds so they soften.|Pour some green sauce into the bottom of a baking dish. Fill each tortilla with the chicken mixture, roll it and arrange it in the dish. Cover with more green sauce and top with mozzarella cheese.|Bake at 275°F for about 15 minutes.',
 
-    'Makes about 18 enchiladas. The original batch used 12 oz of mozzarella (¾ of a 16 oz bag); 8 oz can be used for a lighter cheese topping. Divide the cheese between the filling and topping as desired.'
-  ]
+  'Makes about 18 enchiladas. The original batch used 12 oz of mozzarella (¾ of a 16 oz bag); 8 oz can be used for a lighter cheese topping. Divide the cheese between the filling and topping as desired.'
+]
+
 ];
