@@ -245,28 +245,6 @@ summary {
   padding: 12px 0;
 }
 
-/* Recipe video walkthrough */
-
-.recipe-video {
-  margin: 12px 0 20px;
-}
-
-.recipe-video summary {
-  color: #0b2459;
-  font-weight: 550;
-}
-
-.recipe-video video {
-  display: block;
-  width: 100%;
-  max-width: 380px;
-  aspect-ratio: 9 / 16;
-  margin: 10px auto;
-  border-radius: 16px;
-  background: #f7f1e4;
-  object-fit: contain;
-}
-
 @media (max-width: 760px) {
   #list {
     grid-template-columns: 1fr;
@@ -295,6 +273,151 @@ summary {
     gap: 10px;
   }
 }
+
+/* Recipe video walkthrough */
+
+.recipe-video {
+  margin: 12px 0 20px;
+}
+
+.recipe-video summary {
+  color: #0b2459;
+  font-weight: 550;
+  min-height: 44px;
+}
+
+.video-preview,
+.video-stage {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  margin: 8px auto 16px;
+}
+
+.video-preview {
+  text-align: left;
+  overflow: hidden;
+  border: 1px solid #dfebf9;
+  border-radius: 16px;
+  background: white;
+}
+
+.video-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 65%;
+}
+
+.video-preview-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.video-preview-play {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.video-play-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #0b2459;
+  color: white;
+}
+
+.video-duration {
+  font-size: 14px;
+  color: #405678;
+  font-variant-numeric: tabular-nums;
+}
+
+.video-stage {
+  max-width: 360px;
+}
+
+.video-stage video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  background: #f7f1e4;
+  object-fit: contain;
+}
+
+.video-controls {
+  padding: 14px 0 0;
+}
+
+.video-time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #405678;
+  font-variant-numeric: tabular-nums;
+}
+
+.video-time input {
+  min-width: 0;
+  flex: 1;
+  accent-color: #163f82;
+  height: 28px;
+  margin: 0;
+}
+
+.video-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+
+.video-buttons button {
+  border-radius: 22px;
+  background: #e7f1ff;
+  padding: 8px 11px;
+  font-size: 14px;
+  font-weight: 550;
+  min-height: 44px;
+}
+
+.video-buttons .video-toggle {
+  background: #0b2459;
+  color: white;
+  min-width: 64px;
+}
+
+.video-status {
+  font-size: 14px;
+  color: #405678;
+  margin: 8px 0;
+}
+
+.recipe-video [hidden] {
+  display: none !important;
+}
+
+.video-preview:focus-visible,
+.video-buttons button:focus-visible {
+  outline: 2px solid #295597;
+  outline-offset: 3px;
+}
+
 </style>
 
 <main id="app"></main>
@@ -350,6 +473,7 @@ function resetMarks() {
 }
 
 function home() {
+  app.querySelector('video')?.pause();
   app.className = '';
 
   app.innerHTML = `
@@ -422,7 +546,154 @@ function save() {
   } catch {}
 }
 
+// Custom video playback controls
+function setupRecipeVideo() {
+  const panel = app.querySelector('.recipe-video');
+  if (!panel) return;
+
+  const preview = panel.querySelector('.video-preview');
+  const stage = panel.querySelector('.video-stage');
+  const video = panel.querySelector('video');
+  const toggle = panel.querySelector('.video-toggle');
+  const seek = panel.querySelector('.video-seek');
+  const current = panel.querySelector('.video-current');
+  const total = panel.querySelector('.video-total');
+  const screen = panel.querySelector('.video-fullscreen');
+  const status = panel.querySelector('.video-status');
+
+  const clock = value => {
+    const seconds = Math.max(0, Math.floor(value || 0));
+    return Math.floor(seconds / 60) + ':' +
+      String(seconds % 60).padStart(2, '0');
+  };
+
+  const message = value => {
+    status.textContent = value;
+    status.hidden = !value;
+  };
+
+  function update() {
+    toggle.textContent = video.paused ? 'Play' : 'Pause';
+
+    current.textContent = clock(video.currentTime);
+
+    if (Number.isFinite(video.duration)) {
+      seek.max = video.duration;
+      total.textContent = clock(video.duration);
+    }
+
+    seek.value = video.currentTime || 0;
+
+    seek.setAttribute(
+      'aria-valuetext',
+      clock(video.currentTime) + ' of ' + total.textContent
+    );
+  }
+
+  function play() {
+    message('');
+
+    if (video.ended) video.currentTime = 0;
+
+    const result = video.play();
+
+    if (result) {
+      result.catch(() =>
+        message('Unable to play video. Tap Play to try again.')
+      );
+    }
+  }
+
+  preview.addEventListener('click', () => {
+    preview.hidden = true;
+    stage.hidden = false;
+    play();
+  });
+
+  toggle.addEventListener('click', () => {
+    if (video.paused) play();
+    else video.pause();
+  });
+
+  panel.querySelector('.video-back')
+    .addEventListener('click', () => {
+
+      if (Number.isFinite(video.duration)) {
+        video.currentTime = Math.max(
+          0,
+          video.currentTime - 10
+        );
+      }
+
+    });
+
+  panel.querySelector('.video-forward')
+    .addEventListener('click', () => {
+
+      if (Number.isFinite(video.duration)) {
+        video.currentTime = Math.min(
+          video.duration,
+          video.currentTime + 10
+        );
+      }
+
+    });
+
+  seek.addEventListener('input', () => {
+    if (Number.isFinite(video.duration)) {
+      video.currentTime = Number(seek.value);
+    }
+  });
+
+  screen.addEventListener('click', async () => {
+    try {
+
+      if (typeof video.webkitEnterFullscreen === 'function') {
+        video.webkitEnterFullscreen();
+
+      } else if (typeof video.requestFullscreen === 'function') {
+        await video.requestFullscreen();
+
+      } else {
+        message('Full screen is not available in this browser.');
+      }
+
+    } catch {
+      message('Full screen is not available right now.');
+    }
+  });
+
+  if (!video.webkitEnterFullscreen && !video.requestFullscreen) {
+    screen.hidden = true;
+  }
+
+  [
+    'loadedmetadata',
+    'durationchange',
+    'play',
+    'pause',
+    'ended',
+    'timeupdate'
+  ].forEach(event =>
+    video.addEventListener(event, update)
+  );
+
+  video.addEventListener('error', () =>
+    message(
+      'Video could not load. Check that the MP4 is uploaded beside index.html.'
+    )
+  );
+
+  panel.addEventListener('toggle', () => {
+    if (!panel.open) video.pause();
+  });
+
+  update();
+}
+
 function show(s = -1) {
+  app.querySelector('video')?.pause();
+
   step = s;
 
   let [n, c, t, a, d, note] = recipes[id];
@@ -454,33 +725,137 @@ function show(s = -1) {
 
     <h1>${n}</h1>
     <small>${t}</small>
+
   ` + (s < 0 ? `
 
     ${n.trim().toLowerCase() === 'enchiladas verdes' ? `
-      <details class="recipe-video"
-               ontoggle="if (!this.open) this.querySelector('video').pause()">
+
+      <details class="recipe-video">
 
         <summary>Watch video walkthrough</summary>
 
-       <video controls
-       playsinline
-       preload="metadata"
-       poster="enchiladas.png">
+        <button type="button"
+                class="video-preview"
+                aria-label="Play Enchiladas Verdes video walkthrough, 2 minutes 40 seconds">
 
-  <source
-    src="Enchiladas_Verdes_Paper_Cutout_Full_Recipe-4.mp4"
-    type="video/mp4">
+          <img src="enchiladas-video-cover.jpg"
+               alt="Illustrated enchiladas with creamy green sauce"
+               width="656"
+               height="368">
 
-  Your browser does not support video playback.
+          <span class="video-preview-info">
 
-</video>
+            <span class="video-preview-play">
+
+              <span class="video-play-icon"
+                    aria-hidden="true">
+
+                <svg width="17"
+                     height="17"
+                     viewBox="0 0 24 24"
+                     fill="currentColor">
+
+                  <path d="M8 5v14l11-7z"/>
+
+                </svg>
+
+              </span>
+
+              Play video
+
+            </span>
+
+            <span class="video-duration">
+              2:40
+            </span>
+
+          </span>
+
+        </button>
+
+        <div class="video-stage" hidden>
+
+          <video playsinline
+                 preload="none"
+                 aria-label="Enchiladas Verdes video walkthrough">
+
+            <source
+              src="Enchiladas_Verdes_Paper_Cutout_Full_Recipe-4.mp4"
+              type="video/mp4">
+
+            <source
+              src="Enchiladas_Verdes_Paper_Cutout_Full_Recipe.mp4"
+              type="video/mp4">
+
+          </video>
+
+          <div class="video-controls">
+
+            <div class="video-time">
+
+              <span class="video-current">
+                0:00
+              </span>
+
+              <input class="video-seek"
+                     type="range"
+                     min="0"
+                     max="160.45"
+                     step="0.1"
+                     value="0"
+                     aria-label="Video progress">
+
+              <span class="video-total">
+                2:40
+              </span>
+
+            </div>
+
+            <div class="video-buttons">
+
+              <button type="button"
+                      class="video-toggle">
+                Play
+              </button>
+
+              <button type="button"
+                      class="video-back"
+                      aria-label="Go back 10 seconds">
+                −10s
+              </button>
+
+              <button type="button"
+                      class="video-forward"
+                      aria-label="Go forward 10 seconds">
+                +10s
+              </button>
+
+              <button type="button"
+                      class="video-fullscreen"
+                      aria-label="Open full screen">
+                Full screen
+              </button>
+
+            </div>
+
+            <p class="video-status"
+               role="status"
+               hidden></p>
+
+          </div>
+
+        </div>
 
       </details>
+
     ` : ''}
 
     <div class="line">
       <h2>Ingredients</h2>
-      <button onclick="resetMarks()">Reset checks</button>
+
+      <button onclick="resetMarks()">
+        Reset checks
+      </button>
     </div>
 
     ${items}
@@ -529,6 +904,8 @@ function show(s = -1) {
     </details>
 
   `);
+
+  setupRecipeVideo();
 
   scrollTo(0, 0);
 }
