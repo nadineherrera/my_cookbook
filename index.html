@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -246,6 +245,28 @@ summary {
   padding: 12px 0;
 }
 
+/* Recipe video walkthrough */
+
+.recipe-video {
+  margin: 12px 0 20px;
+}
+
+.recipe-video summary {
+  color: #0b2459;
+  font-weight: 550;
+}
+
+.recipe-video video {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 9 / 16;
+  margin: 10px auto;
+  border-radius: 16px;
+  background: #f7f1e4;
+  object-fit: contain;
+}
+
 @media (max-width: 760px) {
   #list {
     grid-template-columns: 1fr;
@@ -434,6 +455,29 @@ function show(s = -1) {
     <h1>${n}</h1>
     <small>${t}</small>
   ` + (s < 0 ? `
+
+    ${n.trim().toLowerCase() === 'enchiladas verdes' ? `
+      <details class="recipe-video"
+               ontoggle="if (!this.open) this.querySelector('video').pause()">
+
+        <summary>Watch video walkthrough</summary>
+
+        <video controls
+               playsinline
+               preload="none"
+               poster="enchiladas.png"
+               aria-label="Enchiladas Verdes video walkthrough">
+
+          <source
+            src="Enchiladas_Verdes_Paper_Cutout_Full_Recipe.mp4"
+            type="video/mp4">
+
+          Your browser does not support video playback.
+
+        </video>
+
+      </details>
+    ` : ''}
 
     <div class="line">
       <h2>Ingredients</h2>
